@@ -3,6 +3,7 @@
 #include <time.h>
 #include "card.h"
 #include "game.h"
+#include "player.h"
 
 int main(void)
 {
@@ -45,6 +46,12 @@ int main(void)
      printf("\n------------------------------\n");
      printf("          TRICK NO. 1\n");
      printf("------------------------------\n");
+
+     int humanCardsRemaining = HAND_SIZE;
+
+    Card playedCard = playHumanCard(&players[0], humanCardsRemaining, '\0');
+
+    humanCardsRemaining--;
 
     return 0;
 
