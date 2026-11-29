@@ -20,10 +20,13 @@ void displayWelcome(void);
 // Display the teams and players
 void displayTeams(void);
 
-// Give 8 cards to each player
-void dealCards(Card deck[], Player players[]);
+// Give first 4 cards to each player
+void dealFirstFourCards(Card deck[], Player players[]);
+
+// Give remaining 4 cards to each player
+void dealRemainingFourCards(Card deck[], Player players[]);
 
 // Trump selection
-void selectTrump(void);
+char selectTrump(void);
 
 #endif

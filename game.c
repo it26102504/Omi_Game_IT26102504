@@ -26,8 +26,8 @@ void displayTeams(void)
     printf("------------------------------\n");
 }
 
-// Deal 8 cards to each player
-void dealCards(Card deck[], Player players[])
+// Deal first 4 cards to each player
+void dealFirstFourCards(Card deck[], Player players[])
 {
     int index = 0;
 
@@ -36,8 +36,23 @@ void dealCards(Card deck[], Player players[])
         // Assign player number
         players[p].playerNo = p + 1;
 
-        // Deal 8 cards
-        for (int c = 0; c < HAND_SIZE; c++)
+        // Deal first 4 cards
+        for (int c = 0; c < 4; c++)
+        {
+            players[p].hand[c] = deck[index];
+            index++;
+        }
+    }
+}
+
+// Deal remaining 4 cards to each player
+void dealRemainingFourCards(Card deck[], Player players[])
+{
+    int index = 16;
+
+    for (int p = 0; p < PLAYER_COUNT; p++)
+    {
+        for (int c = 4; c < HAND_SIZE; c++)
         {
             players[p].hand[c] = deck[index];
             index++;
@@ -46,40 +61,44 @@ void dealCards(Card deck[], Player players[])
 }
 
 // Select trump suit
-void selectTrump(void)
+char selectTrump(void)
 {
     int choice;
 
-    printf("\nSelect the trump suit:\n");
-    printf("1. Hearts\n");
-    printf("2. Diamonds\n");
-    printf("3. Clubs\n");
-    printf("4. Spades\n");
+    while (1)
+    {
+       printf("\nSelect the trump suit:\n");
+       printf("1. Hearts\n");
+       printf("2. Diamonds\n");
+       printf("3. Clubs\n");
+       printf("4. Spades\n");
 
     printf("Enter your choice: ");
     scanf("%d", &choice);
 
     // Convert 1-4 into suits
     switch (choice)
-    {
+    { 
         case 1:
             printf("\nTrump selected: Hearts\n");
-            break;
+            return 'H';
 
         case 2:
             printf("\nTrump selected: Diamonds\n");
-            break;
+            return 'D';
 
         case 3:
             printf("\nTrump selected: Clubs\n");
-            break;
+            return 'C';
 
         case 4:
             printf("\nTrump selected: Spades\n");
-            break;
+            return 'S';
 
         default:
-            printf("\nInvalid choice!\n");
+            printf("\nInvalid choice! Please enter 1 to 4.\n");
             break;
     }
+ }
+
 }

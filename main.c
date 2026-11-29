@@ -24,15 +24,18 @@ int main(void)
     printf("          DEAL NO. 1\n");
     printf("------------------------------\n");
 
-    // Deal cards to players
-    dealCards(deck, players);
+    // Deal first 4 cards to players
+    dealFirstFourCards(deck, players);
 
     // Display your first 4 cards
     printf("\nYour first 4 cards:\n");
     displayCards(players[0].hand, 4);
 
     // Select trump
-    selectTrump();
+    char trumpSuit = selectTrump();
+
+    //Deal remaining 4 cards to players
+    dealRemainingFourCards(deck, players);
 
     // Display all 8 cards
     printf("\nYour 8 cards:\n");
