@@ -77,7 +77,7 @@ int main(void)
             else
             {
                 // Computer player plays a card
-                playedCard = playComputerCard(&players[i], cardsRemaining[i],ledSuit );
+                playedCard = playComputerCard(&players[i], cardsRemaining[i],ledSuit,trumpSuit );
             }
 
             // Set the led suit using the first player's card
