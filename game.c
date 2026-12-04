@@ -23,7 +23,7 @@ void displayTeams(void)
     printf("Player 2 (Computer)\n");
     printf("Player 4 (Computer)\n");
 
-    printf("------------------------------\n");
+    
 }
 
 // Deal first 4 cards to each player
