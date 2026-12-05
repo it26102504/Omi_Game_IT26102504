@@ -8,6 +8,7 @@
 #include "trick.h"
 #include "score.h"
 #include "log.h"
+#include "partner.h"
 
 // Computer selects a random trump suit
 char selectComputerTrump(void)
@@ -97,6 +98,12 @@ int main(void)
     // Deal first 4 cards to players
     dealFirstFourCards(deck, players);
 
+    // Save Player 3's first 4 cards
+    if (savePartnerCards(&players[2], 4) == 0)
+    {
+       printf("Failed to save partner cards.\n");
+    }
+
     // Display your first 4 cards
     printf("\nYour first 4 cards:\n");
     displayCards(players[0].hand, 4);
@@ -154,6 +161,12 @@ int main(void)
         HAND_SIZE
     };
 
+    // Save Player 3's cards
+    if (savePartnerCards(&players[2], HAND_SIZE) == 0)
+    {
+         printf("Failed to save partner cards.\n");
+    }
+
      // Count tricks won by each team
      int team1Tricks = 0;
      int team2Tricks = 0;
@@ -191,6 +204,15 @@ int main(void)
             }
             else
             {
+                // Load Player 3's cards from the file
+                    if (currentPlayer == 2)
+                    {
+                        if (loadPartnerCards( &players[2], &cardsRemaining[2]) == 0)
+                        {
+                            printf("Failed to load partner cards.\n");
+                        }
+                    }
+
                 // Computer player plays a card
                 playedCard = playComputerCard(&players[currentPlayer],cardsRemaining[currentPlayer],ledSuit,trumpSuit,playedCards, playerOrder, i);
             }
@@ -212,7 +234,16 @@ int main(void)
 
             // Decrease the player's remaining card count
             cardsRemaining[currentPlayer]--;
-        }
+
+	    // Update Player 3's remaining cards in the file
+                if (currentPlayer == 2)
+                {
+                    if (savePartnerCards( &players[2], cardsRemaining[2]) == 0)
+                    {
+                        printf("Failed to update partner cards.\n");
+                    }
+                }
+            }
 
         // Find the winner of the trick
         int trickWinner = determineTrickWinner(playedCards,playerOrder, trumpSuit );
