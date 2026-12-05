@@ -3,7 +3,7 @@
 
 #include "game.h"
 
-// Selects and removes a random valid card from  computer player
-Card playComputerCard(Player *player, int cardCount, char ledSuit,char trumpSuit);
+// Selects and plays a card using team-based strategy
+Card playComputerCard(Player *player, int cardCount, char ledSuit,char trumpSuit, Card playedCards[], int playerOrder[], int cardsPlayed);
 
 #endif

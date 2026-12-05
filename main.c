@@ -185,7 +185,7 @@ int main(void)
             else
             {
                 // Computer player plays a card
-                playedCard = playComputerCard(&players[currentPlayer],cardsRemaining[currentPlayer],ledSuit,trumpSuit);
+                playedCard = playComputerCard(&players[currentPlayer],cardsRemaining[currentPlayer],ledSuit,trumpSuit,playedCards, playerOrder, i);
             }
 
 	    // Store the played card
