@@ -64,6 +64,7 @@ void dealRemainingFourCards(Card deck[], Player players[])
 char selectTrump(void)
 {
     int choice;
+    int ch;
 
     while (1)
     {
@@ -74,7 +75,27 @@ char selectTrump(void)
        printf("4. Spades\n");
 
     printf("Enter your choice: ");
-    scanf("%d", &choice);
+
+    // Check whether the user  enters a number
+    if (scanf("%d", &choice) != 1)
+    {
+	    printf("Invalid input! Please enter a number from 1 to 4.\n");
+
+            // Clear the incorrect input
+            while (ch = getchar() != '\n')
+            {
+		   // Remove the remaining characters
+
+            }
+            continue;
+        }
+
+        // Check whether the number is between 1 and 4
+        if (choice < 1 || choice > 4)
+        {
+            printf("Invalid choice! Please enter 1 to 4.\n");
+            continue;
+        }
 
     // Convert 1-4 into suits
     switch (choice)
