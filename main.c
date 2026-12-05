@@ -7,6 +7,7 @@
 #include "computer.h"
 #include "trick.h"
 #include "score.h"
+#include "log.h"
 
 // Computer selects a random trump suit
 char selectComputerTrump(void)
@@ -46,6 +47,9 @@ int main(void)
 {
     // Initialize the random number generator	
     srand(time(NULL));
+
+    // Initialize the game log
+    initializeLog();
 
     Card deck[DECK_SIZE];
 
@@ -115,6 +119,9 @@ int main(void)
 	    displayTrumpName(trumpSuit);
              printf("\n");
         }
+
+	// Record trump selection
+        logTrumpSelection(dealNumber, trumpSelector + 1, trumpSuit);
        
        // The player who selects trump starts the first trick	
        startingPlayer = trumpSelector;
@@ -188,6 +195,9 @@ int main(void)
                 playedCard = playComputerCard(&players[currentPlayer],cardsRemaining[currentPlayer],ledSuit,trumpSuit,playedCards, playerOrder, i);
             }
 
+	    // Record the played card
+             logCardPlayed(dealNumber, trick + 1, currentPlayer + 1, playedCard );
+
 	    // Store the played card
             playedCards[i] = playedCard;
 
@@ -210,6 +220,8 @@ int main(void)
         // Display the trick winner
         printf("\nTrick %d Winner: Player %d\n", trick + 1, trickWinner + 1);
 
+	// Record the trick winner
+         logTrickWinner( dealNumber, trick + 1, trickWinner + 1 );
 
             // Count tricks won by each team
             if (trickWinner == 0 || trickWinner == 2)
@@ -232,6 +244,8 @@ int main(void)
 
         // Find the winning team
         int winningTeam = 0;
+        
+	int points = 0;
 
         if (team1Tricks > team2Tricks)
         {
@@ -253,7 +267,7 @@ int main(void)
         else
         {
             // Calculate points of each team
-            int points = calculatePoints(winningTeam,trumpTeam,specialDeal);
+            points = calculatePoints(winningTeam,trumpTeam,specialDeal);
 
             // Add points to the winning team's score
             if (winningTeam == 1)
@@ -280,6 +294,9 @@ int main(void)
         printf("Team 1 Score: %d\n", team1Score);
         printf("Team 2 Score: %d\n", team2Score);
 
+	// Record deal result and updated scores
+        logDealResult( dealNumber, winningTeam, team1Tricks, team2Tricks, points, team1Score, team2Score);
+
         // Move trump selection to the next player
         trumpSelector = (trumpSelector + 1) % PLAYER_COUNT;
 
@@ -290,8 +307,9 @@ int main(void)
     // Display final match result
     
     printf("\n---------- MATCH RESULT ----------\n");
-    
 
+    int finalWinner;
+    
     if (team1Score >= 10)
     {
         printf("Team 1 is the MATCH WINNER!\n");
@@ -304,7 +322,9 @@ int main(void)
     // Display Final Scores
     printf("\nFinal Team 1 Score: %d\n", team1Score);
     printf("Final Team 2 Score: %d\n", team2Score);
-    
+
+    // Record final match result
+    logFinalResult(finalWinner, team1Score,team2Score);
     
     printf("\nThank you for playing Omi!\n");
 

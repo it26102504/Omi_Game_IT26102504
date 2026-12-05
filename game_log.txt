@@ -1,0 +1,56 @@
+========== OMI GAME LOG ==========
+
+Deal 1: Player 1 selected trump: Hearts
+Deal 1, Trick 1: Player 1 played Ace of Spades
+Deal 1, Trick 1: Player 2 played 9 of Spades
+Deal 1, Trick 1: Player 3 played 8 of Spades
+Deal 1, Trick 1: Player 4 played 10 of Spades
+Deal 1, Trick 1: Player 1 won
+Deal 1, Trick 2: Player 1 played Queen of Hearts
+Deal 1, Trick 2: Player 2 played Ace of Hearts
+Deal 1, Trick 2: Player 3 played 8 of Diamonds
+Deal 1, Trick 2: Player 4 played 10 of Hearts
+Deal 1, Trick 2: Player 2 won
+Deal 1, Trick 3: Player 2 played King of Diamonds
+Deal 1, Trick 3: Player 3 played 8 of Clubs
+Deal 1, Trick 3: Player 4 played 7 of Diamonds
+Deal 1, Trick 3: Player 1 played 9 of Diamonds
+Deal 1, Trick 3: Player 2 won
+Deal 1, Trick 4: Player 2 played 10 of Diamonds
+Deal 1, Trick 4: Player 3 played 10 of Clubs
+Deal 1, Trick 4: Player 4 played Queen of Diamonds
+Deal 1, Trick 4: Player 1 played Jack of Diamonds
+Deal 1, Trick 4: Player 4 won
+Deal 1, Trick 5: Player 4 played Ace of Diamonds
+Deal 1, Trick 5: Player 1 played 8 of Hearts
+Deal 1, Trick 5: Player 2 played 9 of Hearts
+Deal 1, Trick 5: Player 3 played Queen of Clubs
+Deal 1, Trick 5: Player 2 won
+Deal 1, Trick 6: Player 2 played 9 of Clubs
+Deal 1, Trick 6: Player 3 played King of Clubs
+Deal 1, Trick 6: Player 4 played Ace of Clubs
+Deal 1, Trick 6: Player 1 played Jack of Clubs
+Deal 1, Trick 6: Player 4 won
+Deal 1, Trick 7: Player 4 played King of Hearts
+Deal 1, Trick 7: Player 1 played Jack of Hearts
+Deal 1, Trick 7: Player 2 played 7 of Hearts
+Deal 1, Trick 7: Player 3 played Queen of Spades
+Deal 1, Trick 7: Player 4 won
+Deal 1, Trick 8: Player 4 played Jack of Spades
+Deal 1, Trick 8: Player 1 played 7 of Spades
+Deal 1, Trick 8: Player 2 played 7 of Clubs
+Deal 1, Trick 8: Player 3 played King of Spades
+Deal 1, Trick 8: Player 3 won
+
+========== DEAL 1 RESULTS ==========
+Team 1 Tricks: 2
+Team 2 Tricks: 6
+Winning Team: Team 2
+Points Awarded: 2
+Team 1 Score: 0
+Team 2 Score: 2
+
+Deal 2: Player 2 selected trump: Spades
+Deal 2, Trick 1: Player 2 played King of Hearts
+Deal 2, Trick 1: Player 3 played 7 of Hearts
+Deal 2, Trick 1: Player 4 played 9 of Hearts
